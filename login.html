@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SDPMS - Sign In</title>
+<link rel="stylesheet" href="css/login.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<nav class="navbar">
+  <a href="index.html" class="nav-brand">Student Digital Portfolio Website</a>
+</nav>
+
+<div class="auth-container">
+  <div id="loginView" class="auth-panel">
+    <h1>Welcome</h1>
+    <p class="auth-sub">Sign in to your SDPW account</p>
+
+    <div class="auth-card">
+      <div class="field-group">
+        <label>Email</label>
+        <input type="email" id="loginEmail" placeholder="you@school.edu" autocomplete="email">
+      </div>
+      <div class="field-group">
+        <label>Password</label>
+        <div class="pass-wrap">
+          <input type="password" id="loginPassword" placeholder="••••••••" autocomplete="current-password">
+          <button class="toggle-pass" onclick="togglePass('loginPassword', this)"><i class="fa-solid fa-eye"></i></button>
+        </div>
+      </div>
+      <div class="error-msg" id="loginError"></div>
+      <button class="btn-login" onclick="doLogin()">Log In</button>
+      <div class="auth-switch">
+        Don't have an account? <a href="#" onclick="switchView('register')">Sign Up</a>
+      </div>
+      <div class="demo-accounts">
+        <div class="demo-title">Demo Accounts</div>
+        <div class="demo-list">
+          <button onclick="fillDemo('admin@school.edu','admin123')"><i class="fa-solid fa-shield-halved"></i> Admin</button>
+          <button onclick="fillDemo('student@school.edu','student123')"><i class="fa-solid fa-graduation-cap"></i> Student</button>
+          <button onclick="fillDemo('prof@school.edu','prof123')"><i class="fa-solid fa-chalkboard-teacher"></i> Professor</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="registerView" class="auth-panel" style="display:none;">
+    <h1>Create Account</h1>
+    <p class="auth-sub">Join the SDPW community</p>
+
+    <div class="auth-card">
+      <div class="field-row">
+        <div class="field-group">
+          <label>Full Name</label>
+          <input type="text" id="regName" placeholder="Your full name">
+        </div>
+        <div class="field-group">
+          <label>Age</label>
+          <input type="number" id="regAge" placeholder="20" min="14" max="99">
+        </div>
+      </div>
+      <div class="field-row">
+        <div class="field-group">
+          <label>Sex</label>
+          <select id="regSex">
+            <option value="">Select</option>
+            <option>Male</option>
+            <option>Female</option>
+            <option>Prefer not to say</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label>Role</label>
+          <select id="regRole">
+            <option value="student">Student</option>
+            <option value="professor">Professor</option>
+          </select>
+        </div>
+      </div>
+      <div class="field-group">
+        <label>Address</label>
+        <input type="text" id="regAddress" placeholder="City, Country">
+      </div>
+      <div class="field-group">
+        <label>Email</label>
+        <input type="email" id="regEmail" placeholder="you@school.edu">
+      </div>
+      <div class="field-group">
+        <label>Password</label>
+        <div class="pass-wrap">
+          <input type="password" id="regPassword" placeholder="••••••••">
+          <button class="toggle-pass" onclick="togglePass('regPassword', this)"><i class="fa-solid fa-eye"></i></button>
+        </div>
+      </div>
+      <div class="error-msg" id="registerError"></div>
+      <button class="btn-login" onclick="doRegister()">Create Account</button>
+      <div class="auth-switch">
+        Already have an account? <a href="#" onclick="switchView('login')">Sign In</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="js/login.js"></script>
+</body>
+</html>

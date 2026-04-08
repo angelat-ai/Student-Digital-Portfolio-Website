@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SDPMS - Admin Dashboard</title>
+<link rel="stylesheet" href="css/admin.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<header class="topnav">
+  <div class="topnav-left">
+    <div class="logo">SDMS</div>
+    <nav class="top-links">
+      <a href="#" class="top-link active" onclick="showSection('dashboard')">Dashboard</a>
+      <a href="index.html" class="top-link">Browse</a>
+    </nav>
+  </div>
+  <div class="topnav-right">
+    <span class="role-badge">Admin</span>
+    <button class="calendar-icon-btn" onclick="toggleCalendarModal()">
+      <i class="fa-regular fa-calendar"></i>
+    </button>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="sidebar">
+    <div class="sidebar-section-label">Overview</div>
+    <button class="sidebar-item active" onclick="showSection('dashboard')">
+      <i class="fa-solid fa-gauge"></i> Dashboard
+    </button>
+    <button class="sidebar-item" onclick="showSection('users')">
+      <i class="fa-solid fa-users"></i> User Management
+    </button>
+    <button class="sidebar-item" onclick="showSection('content')">
+      <i class="fa-solid fa-images"></i> Content Management
+    </button>
+    <button class="sidebar-item" onclick="showSection('announcements')">
+      <i class="fa-solid fa-bullhorn"></i> Announcement
+    </button>
+    <div class="sidebar-section-label">System</div>
+    <button class="sidebar-item" onclick="showSection('templates')">
+      <i class="fa-solid fa-table-cells-large"></i> Templates
+    </button>
+    <button class="sidebar-item" onclick="showSection('categories')">
+      <i class="fa-solid fa-list"></i> Categories
+    </button>
+    <button class="sidebar-item" onclick="showSection('reports')">
+      <i class="fa-solid fa-clipboard-list"></i> Reports
+    </button>
+    <button class="sidebar-item" onclick="showSection('settings')">
+      <i class="fa-solid fa-gear"></i> Settings
+    </button>
+    <button class="sidebar-item logout-btn" onclick="logout()">
+      <i class="fa-solid fa-right-from-bracket"></i> Log Out
+    </button>
+  </aside>
+
+  <main class="main-content">
+
+    <section id="sec-dashboard" class="section active">
+      <div class="section-header">
+        <div>
+          <h2>Admin Dashboard</h2>
+          <p class="header-sub">System Overview &nbsp;<span id="currentDate"></span></p>
+        </div>
+      </div>
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-icon" style="color:#e879f9;"><i class="fa-solid fa-user"></i></div>
+          <div class="stat-val" id="stat-users">0</div>
+          <div class="stat-name">Total Users</div>
+          <div class="stat-sub" id="stat-users-today" style="color:#4ade80;">0 Today</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon" style="color:#f9a8d4;"><i class="fa-solid fa-folder"></i></div>
+          <div class="stat-val" id="stat-projects">0</div>
+          <div class="stat-name">Projects Uploaded</div>
+          <div class="stat-sub" id="stat-proj-today" style="color:#4ade80;">0 Today</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon" style="color:#38bdf8;"><i class="fa-solid fa-eye"></i></div>
+          <div class="stat-val" id="stat-views">0</div>
+          <div class="stat-name">Portfolio Views</div>
+          <div class="stat-sub" id="stat-views-today" style="color:#4ade80;">0 today</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon" style="color:#f87171;"><i class="fa-solid fa-flag"></i></div>
+          <div class="stat-val" id="stat-flags">0</div>
+          <div class="stat-name">Flag Content</div>
+          <div class="stat-sub" style="color:#94a3b8;">Needs Review</div>
+        </div>
+      </div>
+      <div class="dashboard-bottom">
+        <div class="mod-queue-card">
+          <h3>Moderation Queue</h3>
+          <div id="modQueue"><div class="empty-queue">No items to review</div></div>
+        </div>
+        <div class="activity-card">
+          <h3>Activity Feed</h3>
+          <div id="activityFeed"><div class="empty-queue">No recent activity</div></div>
+        </div>
+      </div>
+      <div class="user-mgmt-card">
+        <div class="um-header">
+          <h3>User Management</h3>
+          <div class="um-actions">
+            <div class="search-bar-sm"><i class="fa-solid fa-magnifying-glass"></i><input type="text" placeholder="Search Users..." id="userSearchInput" oninput="filterUsers()"></div>
+            <button class="btn-add" onclick="openAddUserModal()"><i class="fa-solid fa-plus"></i> Add Users</button>
+          </div>
+        </div>
+        <table class="users-table"><thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Status</th><th>Last Active</th><th>Actions</th></tr></thead><tbody id="usersTableBody"><tr><td colspan="6" class="empty-td">No users yet</td></tr></tbody></table>
+        <div class="table-pagination"><button onclick="prevPage()"><i class="fa-solid fa-chevron-left"></i></button><span id="pageInfo">1 / 1</span><button onclick="nextPage()"><i class="fa-solid fa-chevron-right"></i></button></div>
+      </div>
+    </section>
+
+    <section id="sec-users" class="section">
+      <div class="section-header"><div><h2>User Management</h2><p class="header-sub">Manage all platform users</p></div><button class="btn-add" onclick="openAddUserModal()"><i class="fa-solid fa-plus"></i> Add User</button></div>
+      <div class="um-actions" style="margin-bottom:20px;"><div class="search-bar-sm"><i class="fa-solid fa-magnifying-glass"></i><input type="text" placeholder="Search Users..." oninput="filterUsers()" id="userSearch2"></div></div>
+      <table class="users-table"><thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Status</th><th>Last Active</th><th>Actions</th></tr></thead><tbody id="usersTableBody2"><tr><td colspan="6" class="empty-td">No users yet</td></tr></tbody></table>
+      <div class="table-pagination"><button onclick="prevPage()"><i class="fa-solid fa-chevron-left"></i></button><span id="pageInfo2">1 / 1</span><button onclick="nextPage()"><i class="fa-solid fa-chevron-right"></i></button></div>
+    </section>
+
+    <section id="sec-content" class="section">
+      <div class="section-header"><div><h2>Content Management</h2><p class="header-sub">Edit the landing page content</p></div><button class="btn-add" onclick="saveContent()"><i class="fa-solid fa-save"></i> Save Changes</button></div>
+      <div class="content-form">
+        <div class="field-group"><label>Hero Title</label><input type="text" id="ct-heroTitle" value="Your Academic Portfolio, Elevated"></div>
+        <div class="field-group"><label>Hero Subtitle</label><textarea id="ct-heroSub" rows="3">Create, Manage, and Showcase your academic and creative works in one beautifully organized platform. Built for students, loved by instructors.</textarea></div>
+        <div class="field-group"><label>Stats — Student Portfolios Count</label><input type="number" id="ct-stat1" value="0"></div>
+        <div class="field-group"><label>Stats — Departments Count</label><input type="number" id="ct-stat2" value="0"></div>
+        <div class="field-group"><label>Stats — Project Uploads Count</label><input type="number" id="ct-stat3" value="0"></div>
+        <div class="field-group"><label>CTA Heading</label><input type="text" id="ct-ctaHead" value="Ready to Build Your Portfolio?"></div>
+        <div class="field-group"><label>CTA Subtext</label><textarea id="ct-ctaSub" rows="2">Join hundreds of students already showcasing their best work on SDFW. Free to use, always.</textarea></div>
+        <div class="field-group"><label>Featured Categories (comma-separated)</label><input type="text" id="ct-cats" value="Arts, Nursing, Certificate, UX Designer, IT, Engineering"></div>
+        <div class="save-feedback" id="contentSaveFeedback"></div>
+      </div>
+    </section>
+
+    <section id="sec-announcements" class="section">
+      <div class="section-header"><div><h2>Announcements</h2><p class="header-sub">Send notifications to users</p></div></div>
+      <div class="announcement-form">
+        <div class="field-group"><label>Title</label><input type="text" id="ann-title" placeholder="Announcement title..."></div>
+        <div class="field-group"><label>Message</label><textarea id="ann-message" rows="5" placeholder="Write your announcement here..."></textarea></div>
+        <div class="field-group"><label>Audience</label><select id="ann-audience"><option value="all">All Users</option><option value="students">Students Only</option><option value="professors">Professors Only</option></select></div>
+        <button class="btn-add" onclick="sendAnnouncement()"><i class="fa-solid fa-paper-plane"></i> Send Announcement</button>
+        <div class="save-feedback" id="annFeedback"></div>
+      </div>
+      <div class="announcements-list" id="announcementsList"><h3 style="margin-bottom:16px;">Sent Announcements</h3><div class="empty-queue">No announcements yet</div></div>
+    </section>
+
+    <section id="sec-templates" class="section">
+      <div class="section-header"><div><h2>Templates</h2><p class="header-sub">Browse and create portfolio templates</p></div><button class="btn-add" onclick="openTemplateEditor()"><i class="fa-solid fa-plus"></i> Create New Template</button></div>
+      
+      <div class="template-categories">
+        <button class="template-cat-btn active" data-cat="all" onclick="filterTemplates('all')">All</button>
+        <button class="template-cat-btn" data-cat="marketing" onclick="filterTemplates('marketing')">Marketing</button>
+        <button class="template-cat-btn" data-cat="business" onclick="filterTemplates('business')">Business</button>
+        <button class="template-cat-btn" data-cat="video" onclick="filterTemplates('video')">Video</button>
+        <button class="template-cat-btn" data-cat="social" onclick="filterTemplates('social')">Social Media</button>
+        <button class="template-cat-btn" data-cat="education" onclick="filterTemplates('education')">Education</button>
+        <button class="template-cat-btn" data-cat="presentation" onclick="filterTemplates('presentation')">Presentation</button>
+        <button class="template-cat-btn" data-cat="poster" onclick="filterTemplates('poster')">Poster</button>
+        <button class="template-cat-btn" data-cat="resume" onclick="filterTemplates('resume')">Resume</button>
+        <button class="template-cat-btn" data-cat="logo" onclick="filterTemplates('logo')">Logo</button>
+      </div>
+      
+      <div class="templates-grid" id="templatesGrid"></div>
+    </section>
+
+    <section id="sec-categories" class="section">
+      <div class="section-header"><div><h2>Categories</h2><p class="header-sub">Manage portfolio categories</p></div><button class="btn-add" onclick="openAddCatModal()"><i class="fa-solid fa-plus"></i> Add Category</button></div>
+      <div class="categories-list" id="categoriesList"><div class="empty-queue">Loading...</div></div>
+    </section>
+
+    <section id="sec-reports" class="section">
+      <div class="section-header"><div><h2>Reports</h2><p class="header-sub">System analytics and reports</p></div></div>
+      <div class="placeholder-section"><i class="fa-solid fa-chart-line"></i><p>Reports & Analytics coming with backend integration.</p></div>
+    </section>
+
+    <section id="sec-settings" class="section">
+      <div class="section-header"><div><h2>Settings</h2><p class="header-sub">System configuration</p></div></div>
+      <div class="placeholder-section"><i class="fa-solid fa-gear"></i><p>System settings panel coming with backend integration.</p></div>
+    </section>
+
+  </main>
+</div>
+
+<!-- CALENDAR MODAL -->
+<div class="modal-overlay" id="calendarModal">
+  <div class="modal modal-large">
+    <div class="modal-header">
+      <h3><i class="fa-regular fa-calendar"></i> Calendar</h3>
+      <button class="modal-close" onclick="closeModal('calendarModal')"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="modal-body">
+      <div id="calendarWidget"></div>
+      <div id="calendarEventView" class="cal-event-view" style="display:none;"></div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-cancel" onclick="closeModal('calendarModal')">Close</button>
+    </div>
+  </div>
+</div>
+
+<!-- TEMPLATE EDITOR MODAL (Canva/Figma-like) -->
+<div class="modal-overlay" id="templateEditorModal">
+  <div class="modal-fullscreen">
+    <div class="modal-fullscreen-header">
+      <h3><i class="fa-solid fa-pen-ruler"></i> Template Editor</h3>
+      <div class="editor-toolbar-header">
+        <button class="editor-tool-btn" onclick="editorSetTool('cursor')"><i class="fa-solid fa-arrow-pointer"></i></button>
+        <button class="editor-tool-btn" onclick="editorSetTool('text')"><i class="fa-solid fa-t"></i> Text</button>
+        <button class="editor-tool-btn" onclick="editorSetTool('rect')"><i class="fa-regular fa-square"></i> Shape</button>
+        <button class="editor-tool-btn" onclick="editorSetTool('circle')"><i class="fa-regular fa-circle"></i> Circle</button>
+        <button class="editor-tool-btn" onclick="editorSetTool('frame')"><i class="fa-regular fa-image"></i> Frame</button>
+        <div class="color-picker-wrap"><input type="color" id="editorColorPicker" value="#2563eb" onchange="editorSetColor()"><label>Color</label></div>
+        <div class="font-size-wrap"><input type="number" id="editorFontSize" value="16" min="8" max="72" onchange="editorSetFontSize()"><label>Font</label></div>
+        <button class="editor-tool-btn" onclick="editorDeleteSelected()"><i class="fa-solid fa-trash"></i> Delete</button>
+        <button class="editor-tool-btn btn-save" onclick="editorSaveTemplate()"><i class="fa-solid fa-save"></i> Save Template</button>
+        <button class="editor-tool-btn" onclick="closeModal('templateEditorModal')">Cancel</button>
+      </div>
+    </div>
+    <div class="modal-fullscreen-body">
+      <div class="editor-canvas-area">
+        <div class="editor-canvas" id="editorCanvas" onclick="editorCanvasClick(event)" onmousedown="editorCanvasMouseDown(event)">
+          <div class="canvas-placeholder">Click tools above to add elements</div>
+        </div>
+      </div>
+      <div class="editor-properties">
+        <h4>Properties</h4>
+        <div id="editorPropsPanel" class="editor-props-empty">Select an element to edit</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="addUserModal">
+  <div class="modal"><div class="modal-header"><h3 id="userModalTitle">Add New User</h3><button class="modal-close" onclick="closeModal('addUserModal')"><i class="fa-solid fa-xmark"></i></button></div>
+    <div class="modal-body">
+      <div class="field-row"><div class="field-group"><label>Full Name</label><input type="text" id="u-name"></div><div class="field-group"><label>Age</label><input type="number" id="u-age"></div></div>
+      <div class="field-row"><div class="field-group"><label>Sex</label><select id="u-sex"><option>Male</option><option>Female</option><option>Other</option></select></div>
+      <div class="field-group"><label>Role</label><select id="u-role"><option value="student">Student</option><option value="professor">Professor</option><option value="admin">Admin</option></select></div></div>
+      <div class="field-group"><label>Address</label><input type="text" id="u-address"></div>
+      <div class="field-group"><label>Email</label><input type="email" id="u-email"></div>
+      <div class="field-group"><label>Password</label><input type="password" id="u-password"></div>
+      <input type="hidden" id="u-edit-id"><div class="save-feedback" id="userModalError"></div>
+    </div>
+    <div class="modal-footer"><button class="btn-cancel" onclick="closeModal('addUserModal')">Cancel</button><button class="btn-add" onclick="saveUser()">Save User</button></div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="addCatModal">
+  <div class="modal"><div class="modal-header"><h3>Add Category</h3><button class="modal-close" onclick="closeModal('addCatModal')"><i class="fa-solid fa-xmark"></i></button></div>
+    <div class="modal-body">
+      <div class="field-group"><label>Category Name</label><input type="text" id="cat-name" placeholder="e.g. IT, Arts"></div>
+      <div class="field-group"><label>Icon (FA class)</label><input type="text" id="cat-icon" placeholder="fa-solid fa-laptop"></div>
+      <div class="field-group"><label>Description</label><textarea id="cat-desc" rows="2"></textarea></div>
+      <div class="save-feedback" id="catModalError"></div>
+    </div>
+    <div class="modal-footer"><button class="btn-cancel" onclick="closeModal('addCatModal')">Cancel</button><button class="btn-add" onclick="saveCategory()">Add Category</button></div>
+  </div>
+</div>
+
+<script src="js/admin.js"></script>
+</body>
+</html>

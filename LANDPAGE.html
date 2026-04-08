@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SDPMS - Student Digital Portfolio Management System</title>
+<link rel="stylesheet" href="css/index.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="loader-overlay" id="loaderOverlay">
+  <div class="loader-logo">Student Digital Portfolio Website</div>
+  <div class="loader-spinner"></div>
+  <div class="loader-message" id="loaderMessage">Loading your experience...</div>
+</div>
+
+<div class="main-content" id="mainContent">
+  <nav class="navbar">
+    <div class="nav-brand">Student Digital Portfolio Website</div>
+    <div class="nav-actions">
+      <a href="login.html" class="btn-outline">Log In</a>
+      <a href="login.html" class="btn-primary">GET STARTED</a>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <div class="hero-text">
+      <h1>
+        Your<br>Academic<br><span class="accent">Portfolio,</span><br><em class="muted-accent">Elevated</em>
+      </h1>
+      <p>Create, Manage, and Showcase your academic and creative works in one beautifully organized platform. Built for students, loved by instructors.</p>
+      <div class="hero-btns">
+        <a href="#portfolios" class="btn-outline-lg">Browse</a>
+        <a href="login.html" class="btn-primary-lg">Get Started</a>
+      </div>
+    </div>
+    <div class="hero-visual"></div>
+  </section>
+
+  <section class="stats-section">
+    <div class="stat-item">
+      <div class="stat-number" data-target="0">0+</div>
+      <div class="stat-label">Student Portfolio</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number" data-target="0">0</div>
+      <div class="stat-label">Departments</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number" data-target="0">0+</div>
+      <div class="stat-label">Project Uploads</div>
+    </div>
+  </section>
+
+  <section class="portfolios-section" id="portfolios">
+    <div class="section-label">Featured Portfolios</div>
+    <h2>Discover Student Work and Achievements!</h2>
+    <div class="search-bar">
+      <i class="fa-solid fa-magnifying-glass"></i>
+      <input type="text" placeholder="Search by names, skills, achievements or category" id="searchInput">
+    </div>
+    <div class="filter-tabs">
+      <button class="filter-btn active" data-filter="latest">Latest</button>
+      <button class="filter-btn" data-filter="trending">Trending</button>
+      <button class="filter-btn" data-filter="oldest">Oldest</button>
+      <button class="filter-btn" data-filter="tech">Tech</button>
+      <button class="filter-btn" data-filter="certs">Certs</button>
+      <button class="filter-btn view-all">View all <i class="fa-solid fa-arrow-right"></i></button>
+    </div>
+    <div class="portfolios-grid" id="portfoliosGrid">
+      <div class="empty-state" id="emptyState">
+        <i class="fa-regular fa-folder-open"></i>
+        <p>No portfolios yet. Be the first to create one!</p>
+        <a href="login.html" class="btn-primary-lg">Get Started</a>
+      </div>
+    </div>
+    <div class="view-more-wrap" id="viewMoreWrap" style="display:none;">
+      <button class="btn-primary-lg">View More?</button>
+    </div>
+  </section>
+
+  <section class="features-section">
+    <div class="section-label">Why SDPW?</div>
+    <h2>Everything You Need To Shine!</h2>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon" style="background: linear-gradient(135deg,#ff6b35,#f7c59f);"><i class="fa-solid fa-palette"></i></div>
+        <h3>Full Customization</h3>
+        <p>Change colors, fonts, layouts, and sections. Every portfolio looks unique because it is.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon" style="background: linear-gradient(135deg,#3a86ff,#8ecae6);"><i class="fa-solid fa-folder-open"></i></div>
+        <h3>Project Management</h3>
+        <p>Upload any file type — images, PDFs, videos, links. Organize by semester, subject, or category.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon" style="background: linear-gradient(135deg,#1d3557,#457b9d);"><i class="fa-solid fa-shield-halved"></i></div>
+        <h3>Privacy Controls</h3>
+        <p>Set your portfolio as Public, Instructor Only, or Private. Control per-project too.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon" style="background: linear-gradient(135deg,#06d6a0,#118ab2);"><i class="fa-solid fa-link"></i></div>
+        <h3>Shareable Link</h3>
+        <p>Get a clean personal URL. Share it with employers, instructors, or anyone — no login required to view.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon" style="background: linear-gradient(135deg,#f72585,#b5179e);"><i class="fa-solid fa-chart-bar"></i></div>
+        <h3>Analytics</h3>
+        <p>See who viewed your portfolio, which projects got the most attention, and click counts on your links.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon" style="background: linear-gradient(135deg,#3a0ca3,#4361ee);"><i class="fa-solid fa-star"></i></div>
+        <h3>Instructor / Employee Feedback</h3>
+        <p>Instructors can leave grades and written feedback directly on your projects — all in one place.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-section">
+    <div class="cta-box">
+      <h2>Ready to Build Your Portfolio?</h2>
+      <p>Join hundreds of students already showcasing their best work on SDFW. Free to use, always.</p>
+      <div class="cta-btns">
+        <a href="#portfolios" class="btn-outline-lg">Browse Portfolio's</a>
+        <a href="login.html" class="btn-primary-sm">Get Started Free</a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <span>© 2026 SDPMS. All rights reserved.</span>
+      <span class="activate-windows">ELECTIVE 2<br><small>Garcia. Liberty.  .</small></span>
+    </div>
+  </footer>
+</div>
+
+<script src="js/index.js"></script>
+</body>
+</html>
