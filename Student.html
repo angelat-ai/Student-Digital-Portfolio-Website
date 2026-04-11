@@ -1,12 +1,12 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SDPMS - Student Dashboard</title>
-<link rel="stylesheet" href="css/student.css">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SDPMS - Student Dashboard</title>
+  <link rel="stylesheet" href="css/student.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
 </head>
 <body>
 
@@ -15,7 +15,6 @@
     <div class="logo">SDMS</div>
     <nav class="top-links">
       <a href="#" class="top-link active" onclick="showSection('dashboard')">Dashboard</a>
-      <a href="index.html" class="top-link">Browse</a>
     </nav>
   </div>
   <div class="topnav-right">
@@ -25,6 +24,7 @@
 </header>
 
 <div class="layout">
+
   <aside class="sidebar">
     <div class="sidebar-section-label">Main</div>
     <button class="sidebar-item active" onclick="showSection('dashboard')"><i class="fa-solid fa-gauge"></i> Dashboard</button>
@@ -42,6 +42,7 @@
   </aside>
 
   <main class="main-content">
+
     <section id="sec-dashboard" class="section active">
       <div class="section-header">
         <div>
@@ -49,9 +50,11 @@
           <p class="header-sub">BSIT. 3rd Year. Here's your Portfolio Review</p>
         </div>
         <div class="date-badge">
-          <i class="fa-regular fa-calendar"></i> <span id="currentDate"></span>
+          <i class="fa-regular fa-calendar"></i>
+          <span id="currentDate"></span>
         </div>
       </div>
+
       <div class="stats-grid">
         <div class="stat-card">
           <div class="stat-icon"><i class="fa-solid fa-folder"></i></div>
@@ -74,12 +77,26 @@
           <div class="stat-name">Reviews</div>
         </div>
       </div>
+
       <div class="my-projects-preview">
         <h3>My Projects</h3>
         <div class="projects-grid" id="dashProjectsGrid">
           <div class="upload-card" onclick="showSection('upload')">
-            <i class="fa-solid fa-plus"></i><span>Upload Project</span>
+            <i class="fa-solid fa-plus"></i>
+            <span>Upload Project</span>
           </div>
+        </div>
+      </div>
+
+      <div class="alerts-section">
+        <div class="alerts-header">
+          <h3><i class="fa-solid fa-bell"></i> Recent Alerts</h3>
+          <span class="alerts-badge">0</span>
+        </div>
+        <div class="alerts-empty">
+          <i class="fa-regular fa-bell-slash"></i>
+          <p>No alerts yet</p>
+          <span>Admin notifications will appear here</span>
         </div>
       </div>
     </section>
@@ -91,17 +108,19 @@
       <div class="projects-card">
         <div class="projects-grid" id="projectsGrid">
           <div class="upload-card" onclick="showSection('upload')">
-            <i class="fa-solid fa-plus"></i><span>Upload Project</span>
+            <i class="fa-solid fa-plus"></i>
+            <span>Upload Project</span>
           </div>
         </div>
       </div>
     </section>
 
     <section id="sec-editor" class="section">
+
       <div class="portfolio-header-banner">
         <div class="portfolio-cover" id="portfolioCover">
-          <div class="cover-edit-overlay" onclick="openImageEditor('cover')">
-            <i class="fa-solid fa-camera"></i><span>Edit Cover</span>
+          <div class="cover-edit-btn" onclick="openImageEditor('cover')">
+            <i class="fa-solid fa-camera"></i> Edit Cover
           </div>
         </div>
         <div class="portfolio-header-content">
@@ -132,146 +151,294 @@
           </div>
         </div>
       </div>
+
       <div class="portfolio-tabs">
         <button class="ptab" onclick="showPortfolioTab('portfolio')">Portfolio</button>
         <button class="ptab active" onclick="showPortfolioTab('pprojects')">Projects</button>
         <button class="ptab" onclick="showPortfolioTab('resume')">Resume</button>
         <button class="ptab" onclick="showPortfolioTab('aboutme')">About Me</button>
       </div>
+
       <div id="ptab-portfolio" class="ptab-content" style="display:none;">
         <div class="ptab-placeholder">
           <i class="fa-solid fa-palette"></i>
-          <p>Open Portfolio Editor to design.</p>
+          <p>Open Portfolio Editor to design your page.</p>
           <button class="btn-add" onclick="showSection('figma-editor')">Open Editor</button>
         </div>
       </div>
+
       <div id="ptab-pprojects" class="ptab-content">
         <div class="projects-grid" id="editorProjectsGrid">
           <div class="upload-card" onclick="showSection('upload')">
-            <i class="fa-solid fa-plus"></i><span>Upload Project</span>
+            <i class="fa-solid fa-plus"></i>
+            <span>Upload Project</span>
           </div>
         </div>
       </div>
+
       <div id="ptab-resume" class="ptab-content" style="display:none;">
         <div class="resume-section">
           <div class="resume-templates-row" id="resumeTemplatesList"></div>
           <div class="resume-editor">
             <div class="resume-preview" id="resumePreview"></div>
             <div class="resume-fields">
-              <h4>Edit Content</h4>
-              <div class="field-group"><label>Full Name</label><input type="text" id="r-name"></div>
-              <div class="field-group"><label>Role</label><input type="text" id="r-role"></div>
-              <div class="field-group"><label>Email</label><input type="text" id="r-email"></div>
-              <div class="field-group"><label>Skills</label><input type="text" id="r-skills"></div>
-              <div class="field-group"><label>Education</label><textarea id="r-edu" rows="3"></textarea></div>
-              <div class="field-group"><label>Experience</label><textarea id="r-exp" rows="4"></textarea></div>
-              <div class="field-group"><label>Summary</label><textarea id="r-summary" rows="3"></textarea></div>
-              <button class="btn-add" onclick="saveResume()"><i class="fa-solid fa-save"></i> Save</button>
+              <h4>Personal Information</h4>
+              <div class="field-row">
+                <div class="field-group"><label>Full Name</label><input type="text" id="r-name" placeholder="Juan Dela Cruz"></div>
+                <div class="field-group"><label>Age</label><input type="number" id="r-age" placeholder="21"></div>
+              </div>
+              <div class="field-row">
+                <div class="field-group"><label>Sex</label>
+                  <select id="r-sex">
+                    <option>Male</option>
+                    <option>Female</option>
+                    <option>Prefer not to say</option>
+                  </select>
+                </div>
+                <div class="field-group"><label>Nationality</label><input type="text" id="r-nationality" placeholder="Filipino"></div>
+              </div>
+              <div class="field-row">
+                <div class="field-group"><label>Email</label><input type="text" id="r-email" placeholder="email@example.com"></div>
+                <div class="field-group"><label>Phone</label><input type="text" id="r-phone" placeholder="+63 9xx xxx xxxx"></div>
+              </div>
+              <div class="field-group"><label>Address</label><input type="text" id="r-address" placeholder="City, Province, Philippines"></div>
+              <div class="field-group"><label>Current Role / Program</label><input type="text" id="r-role" placeholder="BSIT Student, 3rd Year"></div>
+              <hr class="form-divider">
+              <h4>Academic & Professional</h4>
+              <div class="field-group"><label>Skills <span class="field-hint">(comma separated)</span></label><input type="text" id="r-skills" placeholder="HTML, CSS, JavaScript, Python..."></div>
+              <div class="field-group"><label>Education</label><textarea id="r-edu" rows="3" placeholder="School Name&#10;Course, Year&#10;2022 - Present"></textarea></div>
+              <div class="field-group"><label>Experience / Internship</label><textarea id="r-exp" rows="4" placeholder="Company or Project Name&#10;Role | Duration&#10;Brief description"></textarea></div>
+              <div class="field-group"><label>Summary / Objective</label><textarea id="r-summary" rows="3" placeholder="A brief statement about yourself and career goals..."></textarea></div>
+              <div class="field-group"><label>Certifications</label><textarea id="r-certs" rows="2" placeholder="e.g. Google IT Support Certificate, 2024"></textarea></div>
+              <button class="btn-add" onclick="saveResume()"><i class="fa-solid fa-save"></i> Save Resume</button>
               <div class="save-feedback" id="resumeSaveFb"></div>
             </div>
           </div>
         </div>
       </div>
+
       <div id="ptab-aboutme" class="ptab-content" style="display:none;">
-        <div class="aboutme-canvas-wrap">
-          <div class="aboutme-toolbar">
-            <button onclick="amAddText()"><i class="fa-solid fa-t"></i> Text</button>
-            <button onclick="amAddImage()"><i class="fa-solid fa-image"></i> Image</button>
-            <button onclick="amAddShape('rect')"><i class="fa-regular fa-square"></i> Box</button>
-            <button onclick="amAddShape('circle')"><i class="fa-regular fa-circle"></i> Circle</button>
-            <select id="amBgColor" onchange="amSetBg()">
-              <option value="#0a1628">Dark Blue</option>
-              <option value="#1e1e2e">Dark</option>
-              <option value="#fff">White</option>
-              <option value="#f0f4ff">Light</option>
-            </select>
-            <button onclick="amClearAll()" style="background:rgba(248,113,113,0.2);color:var(--red);">
-              <i class="fa-solid fa-trash"></i> Clear All
-            </button>
-            <button onclick="saveAboutMe()" class="btn-add"><i class="fa-solid fa-save"></i> Save</button>
+        <div class="aboutme-simple-wrap">
+          <div class="aboutme-simple-header">
+            <h4><i class="fa-solid fa-user-pen"></i> About Me</h4>
+            <p class="header-sub">Write a short introduction about yourself for your portfolio visitors.</p>
           </div>
-          <div class="aboutme-canvas" id="aboutMeCanvas"></div>
+          <div class="aboutme-fields">
+            <div class="field-group">
+              <label>Introduction / Bio</label>
+              <textarea id="am-bio" rows="5" placeholder="Hi! I'm a 3rd year BSIT student passionate about web development and software engineering..."></textarea>
+            </div>
+            <div class="field-row">
+              <div class="field-group">
+                <label>Interests</label>
+                <input type="text" id="am-interests" placeholder="Web dev, AI, Design, Gaming...">
+              </div>
+              <div class="field-group">
+                <label>Languages</label>
+                <input type="text" id="am-languages" placeholder="Filipino, English">
+              </div>
+            </div>
+            <div class="field-group">
+              <label>GitHub / Portfolio URL</label>
+              <input type="text" id="am-github" placeholder="https://github.com/yourusername">
+            </div>
+            <div class="field-group">
+              <label>LinkedIn URL</label>
+              <input type="text" id="am-linkedin" placeholder="https://linkedin.com/in/yourprofile">
+            </div>
+            <div class="field-group">
+              <label>Goals / Aspirations</label>
+              <textarea id="am-goals" rows="3" placeholder="I aim to become a full-stack developer and contribute to impactful software solutions..."></textarea>
+            </div>
+            <button class="btn-add" onclick="saveAboutMe()"><i class="fa-solid fa-save"></i> Save About Me</button>
+            <div class="save-feedback" id="aboutmeSaveFb"></div>
+          </div>
+          <div class="aboutme-preview-card" id="aboutmePreview">
+            <div class="aboutme-preview-inner">
+              <p class="aboutme-preview-empty"><i class="fa-regular fa-user"></i> Fill in the fields above and save to preview.</p>
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
     <section id="sec-figma-editor" class="section figma-section">
       <div class="figma-topbar">
-        <button class="btn-back" onclick="showSection('editor')"><i class="fa-solid fa-arrow-left"></i> Back</button>
-        <span class="figma-title">Portfolio Editor</span>
+        <button class="btn-back" onclick="showSection('editor')">
+          <i class="fa-solid fa-arrow-left"></i> Back
+        </button>
+        <span class="figma-title">Portfolio Designer</span>
         <div class="figma-topbar-right">
           <button class="btn-save-figma" onclick="saveFigma()"><i class="fa-solid fa-save"></i> Save</button>
           <button class="btn-preview-figma" onclick="previewFigma()"><i class="fa-solid fa-eye"></i> Preview</button>
         </div>
       </div>
+
       <div class="figma-layout">
         <div class="figma-left-panel">
-          <div class="figma-panel-header"><span>Portfolio Name</span><span class="figma-free-badge">Free</span></div>
-          <div class="figma-tabs"><button class="figma-tab active">Files</button><button class="figma-tab">Templates</button></div>
-          <div class="figma-pages-header"><span>Pages</span><button onclick="addPage()"><i class="fa-solid fa-plus"></i></button></div>
+          <div class="figma-panel-header">
+            <span>Portfolio Name</span>
+            <span class="figma-free-badge">Free</span>
+          </div>
+          <div class="figma-tabs">
+            <button class="figma-tab active" onclick="switchFigmaTab('files', this)">Files</button>
+            <button class="figma-tab" onclick="switchFigmaTab('templates', this)">Templates</button>
+          </div>
+          <div class="figma-pages-header">
+            <span>Pages</span>
+            <button onclick="addPage()" title="Add page"><i class="fa-solid fa-plus"></i></button>
+          </div>
           <div id="figmaPagesList"></div>
           <div class="figma-layers-header">Layers</div>
           <div id="figmaLayersList"></div>
         </div>
-        <div class="figma-canvas-area">
-          <div class="figma-canvas" id="figmaCanvas" onclick="canvasClick(event)" onmousedown="canvasMouseDown(event)">
-            <div class="canvas-empty-msg">Click tools to add elements</div>
+
+        <div class="figma-canvas-area" id="figmaCanvasArea">
+          <div class="figma-zoom-controls">
+            <button onclick="zoomIn()" title="Zoom In"><i class="fa-solid fa-plus"></i></button>
+            <span id="zoomLabel">100%</span>
+            <button onclick="zoomOut()" title="Zoom Out"><i class="fa-solid fa-minus"></i></button>
+            <button onclick="resetZoom()" title="Reset">Fit</button>
+          </div>
+          <div class="figma-canvas-wrapper" id="figmaCanvasWrapper">
+            <div class="figma-canvas" id="figmaCanvas" onclick="canvasClick(event)" onmousedown="canvasMouseDown(event)">
+              <div class="canvas-empty-msg" id="canvasEmptyMsg">Click a tool below to add elements</div>
+            </div>
           </div>
         </div>
+
         <div class="figma-right-panel">
           <div class="figma-panel-header">Properties</div>
-          <div id="figmaPropsContent">Select an element</div>
+          <div id="figmaPropsContent" class="props-placeholder">
+            <i class="fa-regular fa-hand-pointer"></i>
+            <p>Select an element</p>
+          </div>
         </div>
       </div>
+
       <div class="figma-toolbar">
-        <div class="toolbar-group"><button class="tool-btn active" onclick="setTool('cursor')"><i class="fa-solid fa-arrow-pointer"></i></button></div>
-        <div class="toolbar-group"><button class="tool-btn" onclick="setTool('frame')"><i class="fa-regular fa-square"></i></button></div>
-        <div class="toolbar-group"><button class="tool-btn" onclick="setTool('rect')"><i class="fa-solid fa-square"></i></button></div>
-        <div class="toolbar-group"><button class="tool-btn" onclick="setTool('circle')"><i class="fa-regular fa-circle"></i></button></div>
-        <div class="toolbar-group"><button class="tool-btn" onclick="setTool('text')"><i class="fa-solid fa-t"></i></button></div>
-        <div class="toolbar-group"><button class="tool-btn" onclick="addImageElement()"><i class="fa-solid fa-image"></i></button></div>
+        <div class="toolbar-group">
+          <button class="tool-btn active" id="tool-cursor" onclick="setTool('cursor', this)" title="Select">
+            <i class="fa-solid fa-arrow-pointer"></i>
+          </button>
+        </div>
         <div class="toolbar-sep"></div>
-        <div class="toolbar-group"><input type="color" id="elementColorPicker" onchange="updateSelectedColor(this.value)"><label>Fill</label></div>
-        <div class="toolbar-group"><input type="color" id="elementStrokePicker" onchange="updateSelectedStroke(this.value)"><label>Stroke</label></div>
-        <div class="toolbar-group"><input type="color" id="canvasBgPicker" onchange="setCanvasBg(this.value)"><label>Canvas BG</label></div>
-        <button class="tool-mode active" onclick="setMode('design')"><i class="fa-solid fa-pen"></i></button>
+        <div class="toolbar-group">
+          <button class="tool-btn" id="tool-frame" onclick="setTool('frame', this)" title="Frame">
+            <i class="fa-regular fa-square-full"></i>
+          </button>
+          <button class="tool-btn" id="tool-rect" onclick="setTool('rect', this)" title="Rectangle">
+            <i class="fa-solid fa-square"></i>
+          </button>
+          <button class="tool-btn" id="tool-rounded" onclick="setTool('rounded', this)" title="Rounded Rect">
+            <i class="fa-solid fa-square" style="border-radius:6px;"></i>
+          </button>
+          <button class="tool-btn" id="tool-circle" onclick="setTool('circle', this)" title="Circle/Ellipse">
+            <i class="fa-regular fa-circle"></i>
+          </button>
+          <button class="tool-btn" id="tool-triangle" onclick="setTool('triangle', this)" title="Triangle">
+            <i class="fa-solid fa-play" style="transform:rotate(-90deg)"></i>
+          </button>
+          <button class="tool-btn" id="tool-line" onclick="setTool('line', this)" title="Line">
+            <i class="fa-solid fa-minus"></i>
+          </button>
+        </div>
+        <div class="toolbar-sep"></div>
+        <div class="toolbar-group">
+          <button class="tool-btn" id="tool-text" onclick="setTool('text', this)" title="Text">
+            <i class="fa-solid fa-t"></i>
+          </button>
+          <button class="tool-btn" id="tool-image" onclick="addImageElement()" title="Image">
+            <i class="fa-solid fa-image"></i>
+          </button>
+        </div>
+        <div class="toolbar-sep"></div>
+        <div class="toolbar-group color-group">
+          <label class="color-label-wrap">
+            <input type="color" id="elementColorPicker" value="#3b82f6" onchange="updateSelectedColor(this.value)" title="Fill Color">
+            <span>Fill</span>
+          </label>
+          <label class="color-label-wrap">
+            <input type="color" id="elementStrokePicker" value="#ffffff" onchange="updateSelectedStroke(this.value)" title="Stroke Color">
+            <span>Stroke</span>
+          </label>
+          <label class="color-label-wrap">
+            <input type="color" id="canvasBgPicker" value="#1a2744" onchange="setCanvasBg(this.value)" title="Canvas Background">
+            <span>Canvas BG</span>
+          </label>
+        </div>
+        <div class="toolbar-sep"></div>
+        <div class="toolbar-group">
+          <button class="tool-btn delete-btn" onclick="deleteSelectedEl()" title="Delete Selected">
+            <i class="fa-solid fa-trash"></i>
+          </button>
+          <button class="tool-btn" onclick="duplicateSelected()" title="Duplicate">
+            <i class="fa-solid fa-copy"></i>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section id="sec-upload" class="section">
+      <div class="section-header">
+        <div><h2>Upload Project</h2></div>
+      </div>
+      <div class="upload-form-card">
+        <div class="field-group"><label>Project Title</label><input type="text" id="up-title" placeholder="My Awesome Project"></div>
+        <div class="field-group"><label>Description</label><textarea id="up-desc" rows="3" placeholder="Describe your project..."></textarea></div>
+        <div class="field-row">
+          <div class="field-group"><label>Category</label><input type="text" id="up-cat" placeholder="Web Development"></div>
+          <div class="field-group"><label>Status</label>
+            <select id="up-status"><option>Completed</option><option>In Progress</option><option>Concept</option></select>
+          </div>
+        </div>
+        <div class="field-group"><label>Image URL</label><input type="text" id="up-image" placeholder="https://..."></div>
+        <div class="field-group"><label>File URL</label><input type="text" id="up-file" placeholder="https://..."></div>
+        <div class="field-group"><label>Video URL</label><input type="text" id="up-video" placeholder="https://..."></div>
+        <div class="field-group"><label>Skills Used</label><input type="text" id="up-skills" placeholder="HTML, CSS, JS"></div>
+        <div class="field-group"><label>Completion Date</label><input type="date" id="up-date"></div>
+        <button class="btn-add" onclick="uploadProject()"><i class="fa-solid fa-cloud-arrow-up"></i> Upload</button>
+        <div class="save-feedback" id="uploadFeedback"></div>
       </div>
     </section>
 
     <section id="sec-templates" class="section">
       <div class="section-header">
-        <div><h2>Portfolio Templates</h2><p class="header-sub">Choose a template created by admin or community</p></div>
+        <div><h2>Portfolio Templates</h2><p class="header-sub">Choose a template to start with</p></div>
       </div>
       <div class="templates-grid" id="templatesGrid"></div>
     </section>
 
     <section id="sec-public-view" class="section">
-      <div class="section-header">
-        <div><h2>Public View</h2></div>
-      </div>
+      <div class="section-header"><div><h2>Public View</h2></div></div>
       <div class="public-view-frame">
         <div class="pv-banner">
           <div class="pv-profile"><i class="fa-solid fa-user"></i></div>
-          <div class="pv-info"><h3 id="pv-name">Your Name</h3><p id="pv-desc">Your Portfolio</p></div>
+          <div class="pv-info">
+            <h3 id="pv-name">Your Name</h3>
+            <p id="pv-desc">Your Portfolio</p>
+          </div>
         </div>
         <div class="pv-projects" id="pvProjectsList"></div>
       </div>
     </section>
 
     <section id="sec-analytics" class="section">
-      <div class="section-header">
-        <div><h2>Analytics</h2></div>
-      </div>
+      <div class="section-header"><div><h2>Analytics</h2></div></div>
       <div class="analytics-grid">
-        <div class="analytics-card"><h3>Portfolio Views</h3><div class="chart-placeholder"><i class="fa-solid fa-chart-area"></i><p>Coming soon</p></div></div>
-        <div class="analytics-card"><h3>Project Popularity</h3><div class="chart-placeholder"><i class="fa-solid fa-chart-bar"></i><p>Coming soon</p></div></div>
+        <div class="analytics-card">
+          <h3>Portfolio Views</h3>
+          <div class="chart-placeholder"><i class="fa-solid fa-chart-area"></i><p>Coming soon</p></div>
+        </div>
+        <div class="analytics-card">
+          <h3>Project Popularity</h3>
+          <div class="chart-placeholder"><i class="fa-solid fa-chart-bar"></i><p>Coming soon</p></div>
+        </div>
       </div>
     </section>
 
     <section id="sec-share" class="section">
-      <div class="section-header">
-        <div><h2>Share Link</h2></div>
-      </div>
+      <div class="section-header"><div><h2>Share Link</h2></div></div>
       <div class="share-card">
         <div class="share-icon"><i class="fa-solid fa-link"></i></div>
         <h3>Your Portfolio Link</h3>
@@ -284,16 +451,16 @@
     </section>
 
     <section id="sec-settings" class="section">
-      <div class="section-header">
-        <div><h2>Account Settings</h2></div>
-      </div>
+      <div class="section-header"><div><h2>Account Settings</h2></div></div>
       <div class="settings-form">
         <div class="field-row">
           <div class="field-group"><label>Full Name</label><input type="text" id="set-name"></div>
           <div class="field-group"><label>Age</label><input type="number" id="set-age"></div>
         </div>
         <div class="field-row">
-          <div class="field-group"><label>Sex</label><select id="set-sex"><option>Male</option><option>Female</option></select></div>
+          <div class="field-group"><label>Sex</label>
+            <select id="set-sex"><option>Male</option><option>Female</option></select>
+          </div>
           <div class="field-group"><label>Program</label><input type="text" id="set-program"></div>
         </div>
         <div class="field-group"><label>Address</label><input type="text" id="set-address"></div>
@@ -303,6 +470,7 @@
         <div id="settingsFb" class="save-feedback"></div>
       </div>
     </section>
+
   </main>
 </div>
 
@@ -310,18 +478,62 @@
   <div class="modal modal-large">
     <div class="modal-header">
       <h3 id="imageEditorTitle">Edit Image</h3>
-      <button class="modal-close" onclick="closeModal('imageEditorModal')"><i class="fa-solid fa-xmark"></i></button>
+      <button class="modal-close" onclick="closeModal('imageEditorModal')">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
     </div>
     <div class="modal-body">
-      <div class="image-editor-container">
-        <canvas id="imageEditorCanvas" width="400" height="300"></canvas>
-        <div class="image-editor-controls">
-          <button onclick="imageEditorOpenFile()"><i class="fa-solid fa-folder-open"></i> Open Folder</button>
-          <button onclick="imageEditorCopyUrl()"><i class="fa-solid fa-copy"></i> Copy URL</button>
-          <button onclick="imageEditorApply()"><i class="fa-solid fa-check"></i> Change</button>
-          <button onclick="closeModal('imageEditorModal')"><i class="fa-solid fa-times"></i> Cancel</button>
+      <div class="image-editor-wrap">
+
+        <div class="image-editor-left">
+          <div class="img-canvas-container">
+            <canvas id="imageEditorCanvas" width="480" height="320"></canvas>
+          </div>
+          <p class="image-editor-hint">
+            <i class="fa-solid fa-circle-info"></i>
+            Drag image to reposition · Scroll to zoom · Corner handle to resize
+          </p>
         </div>
-        <div class="image-editor-instructions">Drag to move | Scroll to zoom | Resize with bottom-right handle</div>
+
+        <div class="image-editor-right">
+          <div class="img-url-section">
+            <label class="img-url-label">Paste Image URL</label>
+            <div class="img-url-row">
+              <input type="text" id="imageUrlInput" placeholder="https://example.com/photo.jpg" oninput="previewImageUrl(this.value)">
+              <button class="img-url-load-btn" onclick="loadImageFromUrl()">
+                <i class="fa-solid fa-arrow-right"></i>
+              </button>
+            </div>
+            <div class="img-url-preview" id="imgUrlPreview" style="display:none;">
+              <img id="imgUrlThumb" src="" alt="preview">
+              <div class="img-url-preview-info">
+                <span id="imgUrlStatus">Ready to use</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="img-divider"><span>or</span></div>
+
+          <button class="img-btn-upload" onclick="imageEditorOpenFile()">
+            <i class="fa-solid fa-folder-open"></i> Open from Device
+          </button>
+
+          <div class="img-actions">
+            <button class="img-btn-apply" onclick="imageEditorApply()">
+              <i class="fa-solid fa-check"></i> Apply
+            </button>
+            <button class="img-btn-cancel" onclick="closeModal('imageEditorModal')">
+              <i class="fa-solid fa-xmark"></i> Cancel
+            </button>
+          </div>
+
+          <div class="img-copy-section">
+            <button class="img-btn-copy" onclick="imageEditorCopyUrl()">
+              <i class="fa-solid fa-copy"></i> Copy Image URL
+            </button>
+            <div class="img-copy-feedback" id="imgCopyFeedback"></div>
+          </div>
+        </div>
       </div>
     </div>
   </div>
